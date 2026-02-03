@@ -82,7 +82,7 @@ public class DragInertiaState : BehaviorTreeBaseState
     {
         base.OnCheck();
 
-        if (canvas == null) canvas = GameObject.FindObjectOfType<Canvas>();
+        if (canvas == null) canvas = GameObject.FindFirstObjectByType<Canvas>();
         if (targetRect == null) targetRect = targetObj.target.GetComponent<RectTransform>();
         if (parentRect == null) parentRect = targetRect.parent.GetComponent<RectTransform>();
         if (canvasRect == null) canvasRect = canvas.GetComponent<RectTransform>();

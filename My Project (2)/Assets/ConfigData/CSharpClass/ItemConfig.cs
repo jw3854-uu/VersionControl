@@ -22,11 +22,11 @@ public class ItemConfig : BaseConfig
     /// <summary>
     /// 物品名称
     /// </summary>
-    public string ItemName { get; protected set; }
+    public int ItemName { get; protected set; }
     /// <summary>
     /// 物品描述
     /// </summary>
-    public string ItemDesc { get; protected set; }
+    public int ItemDesc { get; protected set; }
 
     public ItemConfig() { }
     public override void Initialize(Dictionary<string, object> _dataDic)
@@ -34,8 +34,8 @@ public class ItemConfig : BaseConfig
         ID = _dataDic["ID"].ToInt();
         Icon = _dataDic["Icon"].ToString();
         EItemType = _dataDic["EItemType"].ToInt();
-        ItemName = _dataDic["ItemName"].ToString();
-        ItemDesc = _dataDic["ItemDesc"].ToString();
+        ItemName = _dataDic["ItemName"].ToInt();
+        ItemDesc = _dataDic["ItemDesc"].ToInt();
         id = ID;
     }
 } 

@@ -2,6 +2,8 @@
 using System.Collections;
 using System.Reflection;
 using Unity.VisualScripting;
+using UnityEditor.Events;
+using UnityEditor.SceneManagement;
 using UnityEngine;
 using UnityEngine.Events;
 
@@ -18,9 +20,17 @@ public class PersistentData
     {
         if (btTargetObject == null) btTargetObject = new BTTargetObject();
         btTargetObject.target = target;
-        btTargetObject.pathType = EFindObjPathType.ScenePath;
+
+        bool isPrefabStage = IsPrefabStage();
+        btTargetObject.pathType = isPrefabStage ? EFindObjPathType.LocalPath : EFindObjPathType.ScenePath;
+        
         btTargetObject.SerializeSelf();
         target = null;
+    }
+    private bool IsPrefabStage()
+    {
+        var stage = PrefabStageUtility.GetCurrentPrefabStage();
+        return stage != null; // 如果不为空，说明当前是 Prefab 编辑窗口
     }
 }
 

@@ -6,7 +6,7 @@ public class BTStateObject : ScriptableObject
     public bool interruptible = false;
     public string interruptTag = "";
 
-    public List<BTOutputInfo> output = new List<BTOutputInfo>();
+    public List<BTOutputInfo> output = new();
     /// <summary>
     /// 刷新输出
     /// </summary>

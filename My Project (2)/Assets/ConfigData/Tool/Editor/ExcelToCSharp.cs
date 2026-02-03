@@ -50,6 +50,7 @@ public class ExcelToCSharp : EditorWindow
                 List<object> table = new List<object>();
                 //读取数据
                 string className = fileInfo.Name.Replace(".xlsx", "");
+                className = char.ToUpper(className[0]) + className.Substring(1);
                 proTypeDic.Add(className, new Dictionary<string, string>());
                 proDesDic.Add(className, new Dictionary<string, string>());
                 for (int _col = 0; _col < colCount; _col++)
@@ -206,6 +207,7 @@ public class ExcelToCSharp : EditorWindow
 
             //读取数据
             string className = fileInfo.Name.Replace(".xlsx", "");
+            className = char.ToUpper(className[0]) + className.Substring(1);
             Type classType = Type.GetType(className);
             if (classType == null)
             {
@@ -333,6 +335,7 @@ public class ExcelToCSharp : EditorWindow
                 List<Dictionary<string, object>> table = new List<Dictionary<string, object>>();
                 //读取数据
                 string className = fileInfo.Name.Replace(".xlsx", "");
+                className = char.ToUpper(className[0]) + className.Substring(1);
                 proTypeDic.Add(className, new Dictionary<string, string>());
                 proDesDic.Add(className, new Dictionary<string, string>());
                 for (int _col = 0; _col < colCount; _col++)

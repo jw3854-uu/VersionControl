@@ -4,13 +4,13 @@ using UnityEngine;
 /// <summary>
 /// #ClassDes#
 /// <summary>
-public class languageConfig : BaseConfig
+public class LanguageConfig : BaseConfig
 {
 	
     /// <summary>
     /// 编号
     /// </summary>
-    public string ID { get; protected set; }
+    public int ID { get; protected set; }
     /// <summary>
     /// 中文
     /// </summary>
@@ -20,11 +20,12 @@ public class languageConfig : BaseConfig
     /// </summary>
     public string English { get; protected set; }
 
-    public languageConfig() { }
+    public LanguageConfig() { }
     public override void Initialize(Dictionary<string, object> _dataDic)
     {
-        ID = _dataDic["ID"].ToString();
+        ID = _dataDic["ID"].ToInt();
         Chinese = _dataDic["Chinese"].ToString();
         English = _dataDic["English"].ToString();
+        id = ID;
     }
 } 

@@ -14,7 +14,7 @@ public class ResourceLoader
         = new Dictionary<string, Queue<UnityEngine.Object>>();
 
     // ====== 公共加载入口 ======
-    public static void Load<T>(string pathOrKey,Action<T> onDone, bool usePool = false) where T : UnityEngine.Object
+    public static void Load<T>(string pathOrKey, Action<T> onDone, bool usePool = false) where T : UnityEngine.Object
     {
 #if UNITY_EDITOR
         // ========== 编辑器：保持本地使用方式 ==========
@@ -23,10 +23,15 @@ public class ResourceLoader
             string json = File.ReadAllText(pathOrKey);
             onDone?.Invoke(new TextAsset(json) as T);
         }
-        else if (typeof(T) == typeof(Sprite)) 
+        else if (typeof(T) == typeof(Sprite))
         {
             var sprite = UnityEditor.AssetDatabase.LoadAssetAtPath<Sprite>(pathOrKey);
             onDone?.Invoke(sprite as T);
+        }
+        else
+        {
+            var asset = UnityEditor.AssetDatabase.LoadAssetAtPath<T>(pathOrKey);
+            onDone?.Invoke(asset);
         }
 #else
          if (usePool)
@@ -52,7 +57,7 @@ public class ResourceLoader
             Debug.LogError($"Failed to load : {pathOrKey}");
             onDone?.Invoke(null);
         }
-        // 只要走池，就记录一下“原始来源”
+
         if (usePool && handle.Result != null)
         {
             if (!pool.ContainsKey(pathOrKey))
@@ -61,14 +66,14 @@ public class ResourceLoader
 
         onDone?.Invoke(handle.Result);
     }
-    private static async Task LoadSpriteAsync<T>(string pathOrKey, Action<T> onDone)where T : UnityEngine.Object
+    private static async Task LoadSpriteAsync<T>(string pathOrKey, Action<T> onDone) where T : UnityEngine.Object
     {
         string spriteName = Path.GetFileNameWithoutExtension(pathOrKey);
         string atlasName = Path.GetFileName(Path.GetDirectoryName(pathOrKey));
         var handleAtlas = Addressables.LoadAssetAsync<SpriteAtlas>(atlasName);
         await handleAtlas.Task;
 
-        if (handleAtlas.Status != AsyncOperationStatus.Succeeded) 
+        if (handleAtlas.Status != AsyncOperationStatus.Succeeded)
         {
             Debug.LogError($"Failed to load atlas : {atlasName}");
             onDone?.Invoke(null);

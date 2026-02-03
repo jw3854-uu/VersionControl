@@ -21,7 +21,7 @@ public class #ClassName# : BaseConfig
     public #ClassName#() { }
     public override void Initialize(Dictionary<string, object> _dataDic)
     {#InitContext#
-        id = ID;
+        id = int.TryParse(ID, out var tempId) ? tempId : 0;
     }
 } ";
     /// <summary>
@@ -191,8 +191,20 @@ namespace ConfigData
 
             if (handler is IConfigDataHandler<T> typedHandler)
                 return typedHandler.GetConfigData(id);
-
+            
             return null;
+        }
+        public static string GetLanguageById(int id)
+        {
+            LanguageConfig config = GetConfigData<LanguageConfig>(id);
+            if(config == null)return null;
+
+            return GlobalSetting.Instance.language switch
+            {
+                ELanguage.Chinese => config?.Chinese,
+                ELanguage.English => config?.English,
+                _ => config?.Chinese,
+            };
         }
         private static void InitConfigHandler()
         {

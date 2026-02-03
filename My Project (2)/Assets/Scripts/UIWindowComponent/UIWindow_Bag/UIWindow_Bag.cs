@@ -1,11 +1,17 @@
+using System;
 using System.Collections.Generic;
 using UnityEngine;
 
 public class UIWindow_Bag : UIWindowComponentBase
 {
     public BTRuntimeComponent bTRuntimeComp;
-    public Transform itemView;
-    private List<RectTransform> slotList = new();
+    public GameObject itemPrefab;
+    public List<int> testItems;
+    public UIPanel_Bag_ItemView itemView;
+    public UIPanel_Bag_DescriptionView descriptionView;
+    public UIPanel_Bag_ButtonGroup buttonGroup;
+
+    private Action<ItemConfig> action;
     private void Start()
     {
         OnOpen();
@@ -13,23 +19,25 @@ public class UIWindow_Bag : UIWindowComponentBase
     protected override void Init()
     {
         base.Init();
-        bTRuntimeComp.OnReceiveMsg_Enter("UIWindow_Bag_Init");
-        foreach (Transform slot in itemView)
-        {
-            slotList.Add(slot.GetComponent<RectTransform>());
-        }
+        bTRuntimeComp.SendMsgToBTRuntime("UIWindow_Bag_Init");
+        action += descriptionView.SetData;
+        action += buttonGroup.SetUseButtonShowOrHide;
+        itemView.SetItemBroadcastEvent(action);
+        itemView.Initialize(testItems, itemPrefab);
     }
+
     protected override void Uninit()
     {
-        slotList.Clear();
+        action = null;
+        itemView.Uninitialize();
         base.Uninit();
     }
     public void OnItemSelect() 
     {
-        bTRuntimeComp.OnReceiveMsg_Enter("UIWindow_Bag_ItemSelect");
+        bTRuntimeComp.SendMsgToBTRuntime("UIWindow_Bag_ItemSelect");
     }
     public void OnItemUnselect()
     {
-        bTRuntimeComp.OnReceiveMsg_Enter("UIWindow_Bag_ItemUnselect");
+        bTRuntimeComp.SendMsgToBTRuntime("UIWindow_Bag_ItemUnselect");
     }
 }

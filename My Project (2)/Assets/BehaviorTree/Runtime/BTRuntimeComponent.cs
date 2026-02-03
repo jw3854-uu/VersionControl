@@ -30,8 +30,8 @@ public class BTRuntimeComponent : MonoBehaviour
     {
         runtime?.OnDestroy();
     }
-    public void OnReceiveMsg_Enter(string triggerTag)
+    public void SendMsgToBTRuntime(string triggerTag, EBTState state = EBTState.进入)
     {
-        runtime?.OnReceiveMsg(triggerTag, EBTState.进入);
+        runtime?.OnReceiveMsg(triggerTag, state);
     }
 }

@@ -94,6 +94,7 @@ public class MoveToState : BehaviorTreeBaseState
         (startTime, endTime) = GetCurveTimeRange(animaCurve);
         if (targetTrans == null) targetTrans = targetObj.target.GetComponent<Transform>();
 
+        if (directionObj.target == null) Debug.Log(directionObj.localPath);
         targetPos = directionObj.target.GetComponent<Transform>().position;
         startPos = targetTrans.position;
 

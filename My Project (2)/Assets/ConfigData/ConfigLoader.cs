@@ -35,8 +35,20 @@ namespace ConfigData
 
             if (handler is IConfigDataHandler<T> typedHandler)
                 return typedHandler.GetConfigData(id);
-
+            
             return null;
+        }
+        public static string GetLanguageById(int id)
+        {
+            LanguageConfig config = GetConfigData<LanguageConfig>(id);
+            if(config == null)return null;
+
+            return GlobalSetting.Instance.language switch
+            {
+                ELanguage.Chinese => config?.Chinese,
+                ELanguage.English => config?.English,
+                _ => config?.Chinese,
+            };
         }
         private static void InitConfigHandler()
         {

@@ -83,7 +83,17 @@ public class ScaleAnimaState : BehaviorTreeBaseState
     public override void OnEnter()
     {
         base.OnEnter();
-        if (targetRect == null) targetRect = target.target.GetComponent<RectTransform>();
+
+        if (targetRect == null) 
+        {
+            RectTransform _rectTransform = target.target as RectTransform;
+            GameObject _targeObj = target.target as GameObject;
+
+            if (_rectTransform != null) targetRect = _rectTransform;
+            else if (_targeObj != null) targetRect = _targeObj.GetComponent<RectTransform>();
+            else { OnRefresh(); return; }
+        }
+
         (startTime, endTime) = GetCurveTimeRange(animaCurve);
 
         bool isCanExecute = enter && runtime != null;

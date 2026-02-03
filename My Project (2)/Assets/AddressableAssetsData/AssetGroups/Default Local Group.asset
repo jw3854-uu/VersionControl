@@ -15,8 +15,18 @@ MonoBehaviour:
   m_GroupName: Default Local Group
   m_GUID: 0490a00a886534742ae09bb3190d2068
   m_SerializeEntries:
-  - m_GUID: fef983c824988ab429b7117c0920e961
-    m_Address: Assets/Texture/Food/bottle-potion.png
+  - m_GUID: 24f0e36cfd3aa434490b4487dd05ee2c
+    m_Address: Assets/AddressableAssets/Prefabs/UI/UI_Window_Bag/UI_Bag_Item.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: d4f22c506a0179a49b93cb0d1d6dfbf3
+    m_Address: Assets/AddressableAssets/Prefabs/UI/UI_Window_Bag/UI_Window_Bag.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: fe133fca8c274014c80533d99c17d8d7
+    m_Address: Assets/Settings/GlobalSetting/GlobalSetting.asset
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0

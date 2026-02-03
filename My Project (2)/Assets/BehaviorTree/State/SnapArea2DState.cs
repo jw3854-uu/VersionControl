@@ -99,7 +99,7 @@ public class SnapArea2DState : BehaviorTreeBaseState
 
         isOverlapping = false;
 
-        if (canvas == null) canvas = GameObject.FindObjectOfType<Canvas>();
+        if (canvas == null) canvas = GameObject.FindFirstObjectByType<Canvas>();
         if (snapRect == null) snapRect = (areaObj.target as GameObject).GetComponent<RectTransform>();
         if (checkRect == null) checkRect = (checkObj.target as GameObject).GetComponent<RectTransform>();
         if (checkTrans == null) checkTrans = (checkObj.target as GameObject).transform;
