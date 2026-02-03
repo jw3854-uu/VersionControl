@@ -45,7 +45,10 @@ public class SnapArea2DState : BehaviorTreeBaseState
         DataContractJsonSerializer jsonSerializer = new DataContractJsonSerializer(typeof(SnapArea2DStateObj));
         using (MemoryStream stream = new MemoryStream(Encoding.UTF8.GetBytes(param)))
         {
-            _stateObj = (SnapArea2DStateObj)jsonSerializer.ReadObject(stream);
+            _stateObj = ScriptableObject.CreateInstance<SnapArea2DStateObj>();
+            var json = new StreamReader(stream).ReadToEnd();
+            JsonUtility.FromJsonOverwrite(json, _stateObj);
+
             output = _stateObj.output;
 
             isInSnapArea = _stateObj.isInSnapArea;

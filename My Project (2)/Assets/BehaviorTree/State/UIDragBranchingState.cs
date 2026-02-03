@@ -51,7 +51,10 @@ public class UIDragBranchingState : UIEventBranchingState
         DataContractJsonSerializer jsonSerializer = new DataContractJsonSerializer(typeof(UIDragBranchingStateObj));
         using (MemoryStream stream = new MemoryStream(Encoding.UTF8.GetBytes(param)))
         {
-            _stateObj = (UIDragBranchingStateObj)jsonSerializer.ReadObject(stream);
+            _stateObj = ScriptableObject.CreateInstance<UIDragBranchingStateObj>();
+            var json = new StreamReader(stream).ReadToEnd();
+            JsonUtility.FromJsonOverwrite(json, _stateObj);
+
             output = _stateObj.output;
 
             beginDrag = _stateObj.beginDrag;

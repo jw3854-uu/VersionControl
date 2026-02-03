@@ -43,7 +43,10 @@ public class SubBTContainerState : BTState
         using (MemoryStream stream = new MemoryStream(Encoding.UTF8.GetBytes(param)))
         {
             SubBTContainerStateObjJson _stateObjJson = (SubBTContainerStateObjJson)jsonSerializer.ReadObject(stream);
-            _stateObj ??= new SubBTContainerStateObj();
+            var json = new StreamReader(stream).ReadToEnd();
+            JsonUtility.FromJsonOverwrite(json, _stateObjJson);
+
+            _stateObj ??= ScriptableObject.CreateInstance<SubBTContainerStateObj>();
             _stateObj.output = _stateObjJson.output;
             _stateObj.enter = _stateObjJson.enter;
             _stateObj.exit = _stateObjJson.exit;

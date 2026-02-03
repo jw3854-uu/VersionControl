@@ -13,312 +13,244 @@ MonoBehaviour:
   m_Name: uiwindow_bag
   m_EditorClassIdentifier: Assembly-CSharp::BTContainer
   nodeDatas:
-  - nodeName: BTTagEventTrigger
-    guid: eb7b0d2e-203b-49c7-9e15-425fa175e03a
-    lastNodes: []
-    output:
-    - fromPortName: exit
-      toPortName: enter
-      nodeId: e51fb641-0dff-47cd-86b7-832d34bb9b89
-    - fromPortName: exit
-      toPortName: enter
-      nodeId: 9d4e5022-3690-40bc-ba82-48318c207f1a
-    - fromPortName: exit
-      toPortName: enter
-      nodeId: dba4c34e-038b-4fdc-9182-697b4236dfad
-    - fromPortName: exit
-      toPortName: enter
-      nodeId: d6bfa6c9-73e0-467b-9685-6594992da754
-    nodePos: {x: 266, y: 175}
-    typeName: Trigger_BTTagEventTrigger
-    stateName: BTTagEventTriggerState
-    stateParams: '{"hideFlags":0,"name":"","interruptTag":"","interruptible":false,"output":[{"fromPortName":"exit","nodeId":"e51fb641-0dff-47cd-86b7-832d34bb9b89","toPortName":"enter","value":null},{"fromPortName":"exit","nodeId":"9d4e5022-3690-40bc-ba82-48318c207f1a","toPortName":"enter","value":null},{"fromPortName":"exit","nodeId":"dba4c34e-038b-4fdc-9182-697b4236dfad","toPortName":"enter","value":null},{"fromPortName":"exit","nodeId":"d6bfa6c9-73e0-467b-9685-6594992da754","toPortName":"enter","value":null}],"triggerTag":"UIWindow_Bag_Init","exit":false,"state":0}'
-  - nodeName: MoveTo
-    guid: e51fb641-0dff-47cd-86b7-832d34bb9b89
+  - nodeName: LogicGate
+    guid: 96624ba7-2db0-4938-a88a-ce4cd4990a22
     lastNodes:
-    - eb7b0d2e-203b-49c7-9e15-425fa175e03a
+    - ee952007-b343-47cc-8572-453470d02b24
+    - d03b694a-8e69-46a6-ac67-e6bfe3187605
     output:
     - fromPortName: exit
       toPortName: enter
-      nodeId: 93179794-d038-4a85-b176-9d7c1edf7fee
-    nodePos: {x: 494, y: 98}
-    typeName: Behav_MoveTo
-    stateName: MoveToState
-    stateParams: '{"hideFlags":0,"name":"","interruptTag":"","interruptible":false,"output":[{"fromPortName":"exit","nodeId":"93179794-d038-4a85-b176-9d7c1edf7fee","toPortName":"enter","value":null}],"animaCurve":{"keys":[],"postWrapMode":8,"preWrapMode":8},"directionObj":{"localPath":"BG\/posRoot\/ItemView_Idel","pathType":0,"scenePath":"","selfPath":"self","target":null},"enter":false,"exit":false,"state":0,"targetObj":{"localPath":"BG\/ItemView","pathType":0,"scenePath":"","selfPath":"self","target":null}}'
-  - nodeName: MoveTo
-    guid: 9d4e5022-3690-40bc-ba82-48318c207f1a
-    lastNodes:
-    - eb7b0d2e-203b-49c7-9e15-425fa175e03a
-    output:
-    - fromPortName: exit
-      toPortName: enter
-      nodeId: 93179794-d038-4a85-b176-9d7c1edf7fee
-    nodePos: {x: 494, y: 175}
-    typeName: Behav_MoveTo
-    stateName: MoveToState
-    stateParams: '{"hideFlags":0,"name":"","interruptTag":"","interruptible":false,"output":[{"fromPortName":"exit","nodeId":"93179794-d038-4a85-b176-9d7c1edf7fee","toPortName":"enter","value":null}],"animaCurve":{"keys":[],"postWrapMode":8,"preWrapMode":8},"directionObj":{"localPath":"BG\/posRoot\/Button_Hide","pathType":0,"scenePath":"","selfPath":"self","target":null},"enter":false,"exit":false,"state":0,"targetObj":{"localPath":"ButtonGroup\/BtnSubmit","pathType":0,"scenePath":"","selfPath":"self","target":null}}'
-  - nodeName: MoveTo
-    guid: dba4c34e-038b-4fdc-9182-697b4236dfad
-    lastNodes:
-    - eb7b0d2e-203b-49c7-9e15-425fa175e03a
-    output:
-    - fromPortName: exit
-      toPortName: enter
-      nodeId: 93179794-d038-4a85-b176-9d7c1edf7fee
-    nodePos: {x: 494, y: 252}
-    typeName: Behav_MoveTo
-    stateName: MoveToState
-    stateParams: '{"hideFlags":0,"name":"","interruptTag":"","interruptible":false,"output":[{"fromPortName":"exit","nodeId":"93179794-d038-4a85-b176-9d7c1edf7fee","toPortName":"enter","value":null}],"animaCurve":{"keys":[],"postWrapMode":8,"preWrapMode":8},"directionObj":{"localPath":"BG\/posRoot\/Button_Hide","pathType":0,"scenePath":"","selfPath":"self","target":null},"enter":false,"exit":false,"state":0,"targetObj":{"localPath":"ButtonGroup\/BtnUse","pathType":0,"scenePath":"","selfPath":"self","target":null}}'
-  - nodeName: MoveTo
-    guid: d6bfa6c9-73e0-467b-9685-6594992da754
-    lastNodes:
-    - eb7b0d2e-203b-49c7-9e15-425fa175e03a
-    output:
-    - fromPortName: exit
-      toPortName: enter
-      nodeId: 93179794-d038-4a85-b176-9d7c1edf7fee
-    nodePos: {x: 494, y: 329}
-    typeName: Behav_MoveTo
-    stateName: MoveToState
-    stateParams: '{"hideFlags":0,"name":"","interruptTag":"","interruptible":false,"output":[{"fromPortName":"exit","nodeId":"93179794-d038-4a85-b176-9d7c1edf7fee","toPortName":"enter","value":null}],"animaCurve":{"keys":[],"postWrapMode":8,"preWrapMode":8},"directionObj":{"localPath":"BG\/posRoot\/DescriptionView_Hide","pathType":0,"scenePath":"","selfPath":"self","target":null},"enter":false,"exit":false,"state":0,"targetObj":{"localPath":"BG\/DescriptionView","pathType":0,"scenePath":"","selfPath":"self","target":null}}'
+      nodeId: 65a83b9e-2dea-4a25-8f78-9622aeae9515
+    nodePos: {x: 684, y: 351}
+    typeName: Deco_LogicGate
+    stateName: LogicGateState
+    stateParams: '{"hideFlags":0,"name":"","interruptTag":"","interruptible":false,"output":[{"fromPortName":"exit","nodeId":"65a83b9e-2dea-4a25-8f78-9622aeae9515","toPortName":"enter","value":null}],"logicType":0,"state":0}'
   - nodeName: Reset
-    guid: ba2fc501-ca96-4cec-8ac5-cab580e6640a
+    guid: 65a83b9e-2dea-4a25-8f78-9622aeae9515
     lastNodes:
-    - 93179794-d038-4a85-b176-9d7c1edf7fee
+    - 96624ba7-2db0-4938-a88a-ce4cd4990a22
     output: []
-    nodePos: {x: 912, y: 214}
+    nodePos: {x: 895, y: 351}
     typeName: Deco_Reset
     stateName: ResetState
     stateParams: '{"hideFlags":0,"name":"","interruptTag":"","interruptible":false,"output":[],"enter":false,"state":0}'
   - nodeName: LogicGate
-    guid: 93179794-d038-4a85-b176-9d7c1edf7fee
+    guid: 9f4d5bbe-3226-4af4-a636-963496864904
     lastNodes:
-    - e51fb641-0dff-47cd-86b7-832d34bb9b89
-    - 9d4e5022-3690-40bc-ba82-48318c207f1a
-    - dba4c34e-038b-4fdc-9182-697b4236dfad
-    - d6bfa6c9-73e0-467b-9685-6594992da754
+    - ddec2cb2-0d94-4a32-abed-859057f0acef
+    - 1c041bbf-3fca-44eb-a29d-6e047e704fd0
     output:
     - fromPortName: exit
       toPortName: enter
-      nodeId: ba2fc501-ca96-4cec-8ac5-cab580e6640a
-    nodePos: {x: 711, y: 214}
+      nodeId: f3d9017c-2b77-41e2-aec6-075f7fa4e07d
+    nodePos: {x: 660, y: 669}
     typeName: Deco_LogicGate
     stateName: LogicGateState
-    stateParams: '{"hideFlags":0,"name":"","interruptTag":"","interruptible":false,"output":[{"fromPortName":"exit","nodeId":"ba2fc501-ca96-4cec-8ac5-cab580e6640a","toPortName":"enter","value":null}],"logicType":0,"state":0}'
-  - nodeName: MoveTo
-    guid: d88437a6-b898-44db-b7a4-f33348e4a126
-    lastNodes:
-    - fe6a7845-0800-482b-a91b-69cd3cdc641f
-    output:
-    - fromPortName: exit
-      toPortName: enter
-      nodeId: 68d3a7eb-9a5f-4a87-b967-db728e67033c
-    nodePos: {x: 494, y: 674}
-    typeName: Behav_MoveTo
-    stateName: MoveToState
-    stateParams: '{"hideFlags":0,"name":"","interruptTag":"","interruptible":false,"output":[{"fromPortName":"exit","nodeId":"68d3a7eb-9a5f-4a87-b967-db728e67033c","toPortName":"enter","value":null}],"animaCurve":{"keys":[{"inTangent":0,"inWeight":0,"outTangent":0,"outWeight":0,"tangentMode":0,"time":0,"value":0,"weightedMode":0},{"inTangent":0,"inWeight":0,"outTangent":0,"outWeight":0,"tangentMode":0,"time":0.2,"value":1,"weightedMode":0}],"postWrapMode":8,"preWrapMode":8},"directionObj":{"localPath":"BG\/posRoot\/ItemView_Idel","pathType":0,"scenePath":"","selfPath":"self","target":null},"enter":false,"exit":false,"state":0,"targetObj":{"localPath":"BG\/ItemView","pathType":0,"scenePath":"","selfPath":"self","target":null}}'
-  - nodeName: MoveTo
-    guid: 7154c13b-3bb1-44bf-adce-2f960e5a1768
-    lastNodes:
-    - fe6a7845-0800-482b-a91b-69cd3cdc641f
-    output:
-    - fromPortName: exit
-      toPortName: enter
-      nodeId: 68d3a7eb-9a5f-4a87-b967-db728e67033c
-    nodePos: {x: 494, y: 751}
-    typeName: Behav_MoveTo
-    stateName: MoveToState
-    stateParams: '{"hideFlags":0,"name":"","interruptTag":"","interruptible":false,"output":[{"fromPortName":"exit","nodeId":"68d3a7eb-9a5f-4a87-b967-db728e67033c","toPortName":"enter","value":null}],"animaCurve":{"keys":[{"inTangent":0,"inWeight":0,"outTangent":0,"outWeight":0,"tangentMode":0,"time":0,"value":0,"weightedMode":0},{"inTangent":0,"inWeight":0,"outTangent":0,"outWeight":0,"tangentMode":0,"time":0.2,"value":1,"weightedMode":0}],"postWrapMode":8,"preWrapMode":8},"directionObj":{"localPath":"BG\/posRoot\/DescriptionView_Hide","pathType":0,"scenePath":"","selfPath":"self","target":null},"enter":false,"exit":false,"state":0,"targetObj":{"localPath":"BG\/DescriptionView","pathType":0,"scenePath":"","selfPath":"self","target":null}}'
-  - nodeName: LogicGate
-    guid: 44db0c3c-c738-427f-abe6-c7a1a800c8d1
-    lastNodes:
-    - 03b58de0-5e57-496e-ad05-e52cca14fd8e
-    - 5348df49-6c0c-4a90-9e34-bfa834beaa47
-    - 03b58de0-5e57-496e-ad05-e52cca14fd8e
-    - 5348df49-6c0c-4a90-9e34-bfa834beaa47
-    output:
-    - fromPortName: exit
-      toPortName: enter
-      nodeId: eac68d54-5ecb-4b7e-b57b-be5130b2911e
-    nodePos: {x: 711, y: 523}
-    typeName: Deco_LogicGate
-    stateName: LogicGateState
-    stateParams: '{"hideFlags":0,"name":"","interruptTag":"","interruptible":false,"output":[{"fromPortName":"exit","nodeId":"eac68d54-5ecb-4b7e-b57b-be5130b2911e","toPortName":"enter","value":null}],"logicType":0,"state":0}'
-  - nodeName: LogicGate
-    guid: 68d3a7eb-9a5f-4a87-b967-db728e67033c
-    lastNodes:
-    - d88437a6-b898-44db-b7a4-f33348e4a126
-    - 7154c13b-3bb1-44bf-adce-2f960e5a1768
-    - d88437a6-b898-44db-b7a4-f33348e4a126
-    - 7154c13b-3bb1-44bf-adce-2f960e5a1768
-    output:
-    - fromPortName: exit
-      toPortName: enter
-      nodeId: b29fa6b6-6457-49d3-8b01-b1f03c46b707
-    nodePos: {x: 711, y: 713}
-    typeName: Deco_LogicGate
-    stateName: LogicGateState
-    stateParams: '{"hideFlags":0,"name":"","interruptTag":"","interruptible":false,"output":[{"fromPortName":"exit","nodeId":"b29fa6b6-6457-49d3-8b01-b1f03c46b707","toPortName":"enter","value":null}],"logicType":0,"state":0}'
+    stateParams: '{"hideFlags":0,"name":"","interruptTag":"","interruptible":false,"output":[{"fromPortName":"exit","nodeId":"f3d9017c-2b77-41e2-aec6-075f7fa4e07d","toPortName":"enter","value":null}],"logicType":0,"state":0}'
   - nodeName: Reset
-    guid: b29fa6b6-6457-49d3-8b01-b1f03c46b707
+    guid: f3d9017c-2b77-41e2-aec6-075f7fa4e07d
     lastNodes:
-    - 68d3a7eb-9a5f-4a87-b967-db728e67033c
+    - 9f4d5bbe-3226-4af4-a636-963496864904
     output: []
-    nodePos: {x: 912, y: 712}
+    nodePos: {x: 857, y: 670}
     typeName: Deco_Reset
     stateName: ResetState
     stateParams: '{"hideFlags":0,"name":"","interruptTag":"","interruptible":false,"output":[],"enter":false,"state":0}'
-  - nodeName: Reset
-    guid: eac68d54-5ecb-4b7e-b57b-be5130b2911e
+  - nodeName: LogicGate
+    guid: ebfa04cf-7c36-4927-bdac-6cbad3a3dcca
     lastNodes:
-    - 44db0c3c-c738-427f-abe6-c7a1a800c8d1
+    - 6d1789cc-108e-4b56-be9a-4410fe9c1f92
+    - bdca26c4-8fbf-4948-b482-04826a15fa76
+    output:
+    - fromPortName: exit
+      toPortName: enter
+      nodeId: 4bc8d07f-a942-43f8-a12e-2ed4244353ce
+    nodePos: {x: 660, y: 888}
+    typeName: Deco_LogicGate
+    stateName: LogicGateState
+    stateParams: '{"hideFlags":0,"name":"","interruptTag":"","interruptible":false,"output":[{"fromPortName":"exit","nodeId":"4bc8d07f-a942-43f8-a12e-2ed4244353ce","toPortName":"enter","value":null}],"logicType":0,"state":0}'
+  - nodeName: Reset
+    guid: 4bc8d07f-a942-43f8-a12e-2ed4244353ce
+    lastNodes:
+    - ebfa04cf-7c36-4927-bdac-6cbad3a3dcca
     output: []
-    nodePos: {x: 912, y: 523}
+    nodePos: {x: 857, y: 889}
     typeName: Deco_Reset
     stateName: ResetState
     stateParams: '{"hideFlags":0,"name":"","interruptTag":"","interruptible":false,"output":[],"enter":false,"state":0}'
   - nodeName: MoveTo
-    guid: 5348df49-6c0c-4a90-9e34-bfa834beaa47
+    guid: 1c041bbf-3fca-44eb-a29d-6e047e704fd0
     lastNodes:
-    - 1fccf0ae-51e1-4318-8653-1e25708ea60f
+    - ee693f1c-da62-45de-9d06-a6355b946cc8
     output:
     - fromPortName: exit
       toPortName: enter
-      nodeId: 44db0c3c-c738-427f-abe6-c7a1a800c8d1
-    nodePos: {x: 494, y: 562}
+      nodeId: 9f4d5bbe-3226-4af4-a636-963496864904
+    nodePos: {x: 435, y: 708}
     typeName: Behav_MoveTo
     stateName: MoveToState
-    stateParams: '{"hideFlags":0,"name":"","interruptTag":"","interruptible":false,"output":[{"fromPortName":"exit","nodeId":"44db0c3c-c738-427f-abe6-c7a1a800c8d1","toPortName":"enter","value":null}],"animaCurve":{"keys":[{"inTangent":0,"inWeight":0,"outTangent":0,"outWeight":0,"tangentMode":0,"time":0,"value":0,"weightedMode":0},{"inTangent":0,"inWeight":0,"outTangent":0,"outWeight":0,"tangentMode":0,"time":0.2,"value":1,"weightedMode":0}],"postWrapMode":8,"preWrapMode":8},"directionObj":{"localPath":"BG\/posRoot\/DescriptionView_Show","pathType":0,"scenePath":"","selfPath":"self","target":null},"enter":false,"exit":false,"state":0,"targetObj":{"localPath":"BG\/DescriptionView","pathType":0,"scenePath":"","selfPath":"self","target":null}}'
+    stateParams: '{"hideFlags":0,"name":"","interruptTag":"","interruptible":false,"output":[{"fromPortName":"exit","nodeId":"9f4d5bbe-3226-4af4-a636-963496864904","toPortName":"enter","value":null}],"animaCurve":{"animaCurveData":{"keys":[{"inTangent":2,"inWeight":0,"leftTangentMode":0,"outTangent":2,"outWeight":0,"rightTangentMode":0,"time":0,"value":0,"weightedMode":0},{"inTangent":0,"inWeight":0,"leftTangentMode":0,"outTangent":0,"outWeight":0,"rightTangentMode":0,"time":0.2,"value":1,"weightedMode":0}],"postWrapMode":8,"preWrapMode":8},"curve":{"keys":[{"inTangent":2,"inWeight":0,"outTangent":2,"outWeight":0,"tangentMode":0,"time":0,"value":0,"weightedMode":0},{"inTangent":0,"inWeight":0,"outTangent":0,"outWeight":0,"tangentMode":0,"time":0.2,"value":1,"weightedMode":0}],"postWrapMode":8,"preWrapMode":8}},"directionObj":{"localPath":"BG\/posRoot\/DescriptionView_Show","pathType":0,"scenePath":"","selfPath":"self","target":null},"enter":false,"exit":false,"state":0,"targetObj":{"localPath":"BG\/DescriptionView","pathType":0,"scenePath":"","selfPath":"self","target":null}}'
   - nodeName: MoveTo
-    guid: 03b58de0-5e57-496e-ad05-e52cca14fd8e
+    guid: 6d1789cc-108e-4b56-be9a-4410fe9c1f92
     lastNodes:
-    - 1fccf0ae-51e1-4318-8653-1e25708ea60f
+    - 8a1871a7-bba3-4ca1-9e14-60cdfdfdca4c
     output:
     - fromPortName: exit
       toPortName: enter
-      nodeId: 44db0c3c-c738-427f-abe6-c7a1a800c8d1
-    nodePos: {x: 494, y: 485}
+      nodeId: ebfa04cf-7c36-4927-bdac-6cbad3a3dcca
+    nodePos: {x: 435, y: 850}
     typeName: Behav_MoveTo
     stateName: MoveToState
-    stateParams: '{"hideFlags":0,"name":"","interruptTag":"","interruptible":false,"output":[{"fromPortName":"exit","nodeId":"44db0c3c-c738-427f-abe6-c7a1a800c8d1","toPortName":"enter","value":null}],"animaCurve":{"keys":[{"inTangent":0,"inWeight":0,"outTangent":0,"outWeight":0,"tangentMode":0,"time":0,"value":0,"weightedMode":0},{"inTangent":0,"inWeight":0,"outTangent":0,"outWeight":0,"tangentMode":0,"time":0.2,"value":1,"weightedMode":0}],"postWrapMode":8,"preWrapMode":8},"directionObj":{"localPath":"BG\/posRoot\/ItemView_SelectItem","pathType":0,"scenePath":"","selfPath":"self","target":null},"enter":false,"exit":false,"state":0,"targetObj":{"localPath":"BG\/ItemView","pathType":0,"scenePath":"","selfPath":"self","target":null}}'
+    stateParams: '{"hideFlags":0,"name":"","interruptTag":"","interruptible":false,"output":[{"fromPortName":"exit","nodeId":"ebfa04cf-7c36-4927-bdac-6cbad3a3dcca","toPortName":"enter","value":null}],"animaCurve":{"animaCurveData":{"keys":[{"inTangent":2,"inWeight":0,"leftTangentMode":0,"outTangent":2,"outWeight":0,"rightTangentMode":0,"time":0,"value":0,"weightedMode":0},{"inTangent":0,"inWeight":0,"leftTangentMode":0,"outTangent":0,"outWeight":0,"rightTangentMode":0,"time":0.2,"value":1,"weightedMode":0}],"postWrapMode":8,"preWrapMode":8},"curve":{"keys":[{"inTangent":2,"inWeight":0,"outTangent":2,"outWeight":0,"tangentMode":0,"time":0,"value":0,"weightedMode":0},{"inTangent":0,"inWeight":0,"outTangent":0,"outWeight":0,"tangentMode":0,"time":0.2,"value":1,"weightedMode":0}],"postWrapMode":8,"preWrapMode":8}},"directionObj":{"localPath":"BG\/posRoot\/ItemView_Idel","pathType":0,"scenePath":"","selfPath":"self","target":null},"enter":false,"exit":false,"state":0,"targetObj":{"localPath":"BG\/ItemView","pathType":0,"scenePath":"","selfPath":"self","target":null}}'
+  - nodeName: MoveTo
+    guid: bdca26c4-8fbf-4948-b482-04826a15fa76
+    lastNodes:
+    - 8a1871a7-bba3-4ca1-9e14-60cdfdfdca4c
+    output:
+    - fromPortName: exit
+      toPortName: enter
+      nodeId: ebfa04cf-7c36-4927-bdac-6cbad3a3dcca
+    nodePos: {x: 435, y: 927}
+    typeName: Behav_MoveTo
+    stateName: MoveToState
+    stateParams: '{"hideFlags":0,"name":"","interruptTag":"","interruptible":false,"output":[{"fromPortName":"exit","nodeId":"ebfa04cf-7c36-4927-bdac-6cbad3a3dcca","toPortName":"enter","value":null}],"animaCurve":{"animaCurveData":{"keys":[{"inTangent":2,"inWeight":0,"leftTangentMode":0,"outTangent":2,"outWeight":0,"rightTangentMode":0,"time":0,"value":0,"weightedMode":0},{"inTangent":0,"inWeight":0,"leftTangentMode":0,"outTangent":0,"outWeight":0,"rightTangentMode":0,"time":0.2,"value":1,"weightedMode":0}],"postWrapMode":8,"preWrapMode":8},"curve":{"keys":[{"inTangent":2,"inWeight":0,"outTangent":2,"outWeight":0,"tangentMode":0,"time":0,"value":0,"weightedMode":0},{"inTangent":0,"inWeight":0,"outTangent":0,"outWeight":0,"tangentMode":0,"time":0.2,"value":1,"weightedMode":0}],"postWrapMode":8,"preWrapMode":8}},"directionObj":{"localPath":"BG\/posRoot\/DescriptionView_Hide","pathType":0,"scenePath":"","selfPath":"self","target":null},"enter":false,"exit":false,"state":0,"targetObj":{"localPath":"BG\/DescriptionView","pathType":0,"scenePath":"","selfPath":"self","target":null}}'
+  - nodeName: MoveTo
+    guid: ddec2cb2-0d94-4a32-abed-859057f0acef
+    lastNodes:
+    - ee693f1c-da62-45de-9d06-a6355b946cc8
+    output:
+    - fromPortName: exit
+      toPortName: enter
+      nodeId: 9f4d5bbe-3226-4af4-a636-963496864904
+    nodePos: {x: 435, y: 630}
+    typeName: Behav_MoveTo
+    stateName: MoveToState
+    stateParams: '{"hideFlags":0,"name":"","interruptTag":"","interruptible":false,"output":[{"fromPortName":"exit","nodeId":"9f4d5bbe-3226-4af4-a636-963496864904","toPortName":"enter","value":null}],"animaCurve":{"animaCurveData":{"keys":[{"inTangent":2,"inWeight":0,"leftTangentMode":0,"outTangent":2,"outWeight":0,"rightTangentMode":0,"time":0,"value":0,"weightedMode":0},{"inTangent":0,"inWeight":0,"leftTangentMode":0,"outTangent":0,"outWeight":0,"rightTangentMode":0,"time":0.2,"value":1,"weightedMode":0}],"postWrapMode":8,"preWrapMode":8},"curve":{"keys":[{"inTangent":2,"inWeight":0,"outTangent":2,"outWeight":0,"tangentMode":0,"time":0,"value":0,"weightedMode":0},{"inTangent":0,"inWeight":0,"outTangent":0,"outWeight":0,"tangentMode":0,"time":0.2,"value":1,"weightedMode":0}],"postWrapMode":8,"preWrapMode":8}},"directionObj":{"localPath":"BG\/posRoot\/ItemView_SelectItem","pathType":0,"scenePath":"","selfPath":"self","target":null},"enter":false,"exit":false,"state":0,"targetObj":{"localPath":"BG\/ItemView","pathType":0,"scenePath":"","selfPath":"self","target":null}}'
   - nodeName: BTTagEventTrigger
-    guid: 1fccf0ae-51e1-4318-8653-1e25708ea60f
+    guid: ee693f1c-da62-45de-9d06-a6355b946cc8
     lastNodes: []
     output:
     - fromPortName: exit
       toPortName: enter
-      nodeId: 03b58de0-5e57-496e-ad05-e52cca14fd8e
+      nodeId: ddec2cb2-0d94-4a32-abed-859057f0acef
     - fromPortName: exit
       toPortName: enter
-      nodeId: 5348df49-6c0c-4a90-9e34-bfa834beaa47
-    nodePos: {x: 266, y: 523}
+      nodeId: 1c041bbf-3fca-44eb-a29d-6e047e704fd0
+    nodePos: {x: 224, y: 669}
     typeName: Trigger_BTTagEventTrigger
     stateName: BTTagEventTriggerState
-    stateParams: '{"hideFlags":0,"name":"","interruptTag":"","interruptible":false,"output":[{"fromPortName":"exit","nodeId":"03b58de0-5e57-496e-ad05-e52cca14fd8e","toPortName":"enter","value":null},{"fromPortName":"exit","nodeId":"5348df49-6c0c-4a90-9e34-bfa834beaa47","toPortName":"enter","value":null}],"triggerTag":"UIWindow_Bag_ItemSelect","exit":false,"state":0}'
+    stateParams: '{"hideFlags":0,"name":"","interruptTag":"","interruptible":false,"output":[{"fromPortName":"exit","nodeId":"ddec2cb2-0d94-4a32-abed-859057f0acef","toPortName":"enter","value":null},{"fromPortName":"exit","nodeId":"1c041bbf-3fca-44eb-a29d-6e047e704fd0","toPortName":"enter","value":null}],"triggerTag":"UIWindow_Bag_ItemSelect","exit":false,"state":0}'
   - nodeName: BTTagEventTrigger
-    guid: fe6a7845-0800-482b-a91b-69cd3cdc641f
+    guid: 8a1871a7-bba3-4ca1-9e14-60cdfdfdca4c
     lastNodes: []
     output:
     - fromPortName: exit
       toPortName: enter
-      nodeId: d88437a6-b898-44db-b7a4-f33348e4a126
+      nodeId: 6d1789cc-108e-4b56-be9a-4410fe9c1f92
     - fromPortName: exit
       toPortName: enter
-      nodeId: 7154c13b-3bb1-44bf-adce-2f960e5a1768
-    nodePos: {x: 266, y: 712}
+      nodeId: bdca26c4-8fbf-4948-b482-04826a15fa76
+    nodePos: {x: 224, y: 888}
     typeName: Trigger_BTTagEventTrigger
     stateName: BTTagEventTriggerState
-    stateParams: '{"hideFlags":0,"name":"","interruptTag":"","interruptible":false,"output":[{"fromPortName":"exit","nodeId":"d88437a6-b898-44db-b7a4-f33348e4a126","toPortName":"enter","value":null},{"fromPortName":"exit","nodeId":"7154c13b-3bb1-44bf-adce-2f960e5a1768","toPortName":"enter","value":null}],"triggerTag":"UIWindow_Bag_ItemUnselect","exit":false,"state":0}'
+    stateParams: '{"hideFlags":0,"name":"","interruptTag":"","interruptible":false,"output":[{"fromPortName":"exit","nodeId":"6d1789cc-108e-4b56-be9a-4410fe9c1f92","toPortName":"enter","value":null},{"fromPortName":"exit","nodeId":"bdca26c4-8fbf-4948-b482-04826a15fa76","toPortName":"enter","value":null}],"triggerTag":"UIWindow_Bag_ItemUnselect","exit":false,"state":0}'
+  - nodeName: MoveTo
+    guid: d03b694a-8e69-46a6-ac67-e6bfe3187605
+    lastNodes:
+    - 0e9dd12f-2ee9-4964-819f-bf94a64312ff
+    output:
+    - fromPortName: exit
+      toPortName: enter
+      nodeId: 96624ba7-2db0-4938-a88a-ce4cd4990a22
+    nodePos: {x: 435, y: 390}
+    typeName: Behav_MoveTo
+    stateName: MoveToState
+    stateParams: '{"hideFlags":0,"name":"","interruptTag":"","interruptible":false,"output":[{"fromPortName":"exit","nodeId":"96624ba7-2db0-4938-a88a-ce4cd4990a22","toPortName":"enter","value":null}],"animaCurve":{"animaCurveData":{"keys":[],"postWrapMode":8,"preWrapMode":8},"curve":{"keys":[],"postWrapMode":8,"preWrapMode":8}},"directionObj":{"localPath":"BG\/posRoot\/DescriptionView_Hide","pathType":0,"scenePath":"","selfPath":"self","target":null},"enter":false,"exit":false,"state":0,"targetObj":{"localPath":"BG\/DescriptionView","pathType":0,"scenePath":"","selfPath":"self","target":null}}'
+  - nodeName: MoveTo
+    guid: ee952007-b343-47cc-8572-453470d02b24
+    lastNodes:
+    - 0e9dd12f-2ee9-4964-819f-bf94a64312ff
+    output:
+    - fromPortName: exit
+      toPortName: enter
+      nodeId: 96624ba7-2db0-4938-a88a-ce4cd4990a22
+    nodePos: {x: 435, y: 313}
+    typeName: Behav_MoveTo
+    stateName: MoveToState
+    stateParams: '{"hideFlags":0,"name":"","interruptTag":"","interruptible":false,"output":[{"fromPortName":"exit","nodeId":"96624ba7-2db0-4938-a88a-ce4cd4990a22","toPortName":"enter","value":null}],"animaCurve":{"animaCurveData":{"keys":[],"postWrapMode":8,"preWrapMode":8},"curve":{"keys":[],"postWrapMode":8,"preWrapMode":8}},"directionObj":{"localPath":"BG\/posRoot\/ItemView_Idel","pathType":0,"scenePath":"","selfPath":"self","target":null},"enter":false,"exit":false,"state":0,"targetObj":{"localPath":"BG\/ItemView","pathType":0,"scenePath":"","selfPath":"self","target":null}}'
+  - nodeName: BTTagEventTrigger
+    guid: 0e9dd12f-2ee9-4964-819f-bf94a64312ff
+    lastNodes: []
+    output:
+    - fromPortName: exit
+      toPortName: enter
+      nodeId: ee952007-b343-47cc-8572-453470d02b24
+    - fromPortName: exit
+      toPortName: enter
+      nodeId: d03b694a-8e69-46a6-ac67-e6bfe3187605
+    nodePos: {x: 233, y: 351}
+    typeName: Trigger_BTTagEventTrigger
+    stateName: BTTagEventTriggerState
+    stateParams: '{"hideFlags":0,"name":"","interruptTag":"","interruptible":false,"output":[{"fromPortName":"exit","nodeId":"ee952007-b343-47cc-8572-453470d02b24","toPortName":"enter","value":null},{"fromPortName":"exit","nodeId":"d03b694a-8e69-46a6-ac67-e6bfe3187605","toPortName":"enter","value":null}],"triggerTag":"UIWindow_Bag_Init","exit":false,"state":0}'
   edgeDatas:
-  - outPortNode: eb7b0d2e-203b-49c7-9e15-425fa175e03a
-    intputPortNode: e51fb641-0dff-47cd-86b7-832d34bb9b89
+  - outPortNode: 0e9dd12f-2ee9-4964-819f-bf94a64312ff
+    intputPortNode: ee952007-b343-47cc-8572-453470d02b24
     outPortName: exit
     intputPortName: enter
-  - outPortNode: eb7b0d2e-203b-49c7-9e15-425fa175e03a
-    intputPortNode: 9d4e5022-3690-40bc-ba82-48318c207f1a
+  - outPortNode: ee952007-b343-47cc-8572-453470d02b24
+    intputPortNode: 96624ba7-2db0-4938-a88a-ce4cd4990a22
     outPortName: exit
     intputPortName: enter
-  - outPortNode: eb7b0d2e-203b-49c7-9e15-425fa175e03a
-    intputPortNode: dba4c34e-038b-4fdc-9182-697b4236dfad
+  - outPortNode: d03b694a-8e69-46a6-ac67-e6bfe3187605
+    intputPortNode: 96624ba7-2db0-4938-a88a-ce4cd4990a22
     outPortName: exit
     intputPortName: enter
-  - outPortNode: eb7b0d2e-203b-49c7-9e15-425fa175e03a
-    intputPortNode: d6bfa6c9-73e0-467b-9685-6594992da754
+  - outPortNode: 96624ba7-2db0-4938-a88a-ce4cd4990a22
+    intputPortNode: 65a83b9e-2dea-4a25-8f78-9622aeae9515
     outPortName: exit
     intputPortName: enter
-  - outPortNode: e51fb641-0dff-47cd-86b7-832d34bb9b89
-    intputPortNode: 93179794-d038-4a85-b176-9d7c1edf7fee
+  - outPortNode: ee693f1c-da62-45de-9d06-a6355b946cc8
+    intputPortNode: ddec2cb2-0d94-4a32-abed-859057f0acef
     outPortName: exit
     intputPortName: enter
-  - outPortNode: 9d4e5022-3690-40bc-ba82-48318c207f1a
-    intputPortNode: 93179794-d038-4a85-b176-9d7c1edf7fee
+  - outPortNode: ee693f1c-da62-45de-9d06-a6355b946cc8
+    intputPortNode: 1c041bbf-3fca-44eb-a29d-6e047e704fd0
     outPortName: exit
     intputPortName: enter
-  - outPortNode: dba4c34e-038b-4fdc-9182-697b4236dfad
-    intputPortNode: 93179794-d038-4a85-b176-9d7c1edf7fee
+  - outPortNode: ddec2cb2-0d94-4a32-abed-859057f0acef
+    intputPortNode: 9f4d5bbe-3226-4af4-a636-963496864904
     outPortName: exit
     intputPortName: enter
-  - outPortNode: d6bfa6c9-73e0-467b-9685-6594992da754
-    intputPortNode: 93179794-d038-4a85-b176-9d7c1edf7fee
+  - outPortNode: 1c041bbf-3fca-44eb-a29d-6e047e704fd0
+    intputPortNode: 9f4d5bbe-3226-4af4-a636-963496864904
     outPortName: exit
     intputPortName: enter
-  - outPortNode: 93179794-d038-4a85-b176-9d7c1edf7fee
-    intputPortNode: ba2fc501-ca96-4cec-8ac5-cab580e6640a
+  - outPortNode: 9f4d5bbe-3226-4af4-a636-963496864904
+    intputPortNode: f3d9017c-2b77-41e2-aec6-075f7fa4e07d
     outPortName: exit
     intputPortName: enter
-  - outPortNode: 03b58de0-5e57-496e-ad05-e52cca14fd8e
-    intputPortNode: 44db0c3c-c738-427f-abe6-c7a1a800c8d1
+  - outPortNode: 8a1871a7-bba3-4ca1-9e14-60cdfdfdca4c
+    intputPortNode: 6d1789cc-108e-4b56-be9a-4410fe9c1f92
     outPortName: exit
     intputPortName: enter
-  - outPortNode: 5348df49-6c0c-4a90-9e34-bfa834beaa47
-    intputPortNode: 44db0c3c-c738-427f-abe6-c7a1a800c8d1
+  - outPortNode: 8a1871a7-bba3-4ca1-9e14-60cdfdfdca4c
+    intputPortNode: bdca26c4-8fbf-4948-b482-04826a15fa76
     outPortName: exit
     intputPortName: enter
-  - outPortNode: d88437a6-b898-44db-b7a4-f33348e4a126
-    intputPortNode: 68d3a7eb-9a5f-4a87-b967-db728e67033c
+  - outPortNode: 6d1789cc-108e-4b56-be9a-4410fe9c1f92
+    intputPortNode: ebfa04cf-7c36-4927-bdac-6cbad3a3dcca
     outPortName: exit
     intputPortName: enter
-  - outPortNode: 7154c13b-3bb1-44bf-adce-2f960e5a1768
-    intputPortNode: 68d3a7eb-9a5f-4a87-b967-db728e67033c
+  - outPortNode: bdca26c4-8fbf-4948-b482-04826a15fa76
+    intputPortNode: ebfa04cf-7c36-4927-bdac-6cbad3a3dcca
     outPortName: exit
     intputPortName: enter
-  - outPortNode: 1fccf0ae-51e1-4318-8653-1e25708ea60f
-    intputPortNode: 03b58de0-5e57-496e-ad05-e52cca14fd8e
+  - outPortNode: ebfa04cf-7c36-4927-bdac-6cbad3a3dcca
+    intputPortNode: 4bc8d07f-a942-43f8-a12e-2ed4244353ce
     outPortName: exit
     intputPortName: enter
-  - outPortNode: 1fccf0ae-51e1-4318-8653-1e25708ea60f
-    intputPortNode: 5348df49-6c0c-4a90-9e34-bfa834beaa47
-    outPortName: exit
-    intputPortName: enter
-  - outPortNode: fe6a7845-0800-482b-a91b-69cd3cdc641f
-    intputPortNode: d88437a6-b898-44db-b7a4-f33348e4a126
-    outPortName: exit
-    intputPortName: enter
-  - outPortNode: fe6a7845-0800-482b-a91b-69cd3cdc641f
-    intputPortNode: 7154c13b-3bb1-44bf-adce-2f960e5a1768
-    outPortName: exit
-    intputPortName: enter
-  - outPortNode: d88437a6-b898-44db-b7a4-f33348e4a126
-    intputPortNode: 68d3a7eb-9a5f-4a87-b967-db728e67033c
-    outPortName: exit
-    intputPortName: enter
-  - outPortNode: 7154c13b-3bb1-44bf-adce-2f960e5a1768
-    intputPortNode: 68d3a7eb-9a5f-4a87-b967-db728e67033c
-    outPortName: exit
-    intputPortName: enter
-  - outPortNode: 68d3a7eb-9a5f-4a87-b967-db728e67033c
-    intputPortNode: b29fa6b6-6457-49d3-8b01-b1f03c46b707
-    outPortName: exit
-    intputPortName: enter
-  - outPortNode: 44db0c3c-c738-427f-abe6-c7a1a800c8d1
-    intputPortNode: eac68d54-5ecb-4b7e-b57b-be5130b2911e
-    outPortName: exit
-    intputPortName: enter
-  - outPortNode: 03b58de0-5e57-496e-ad05-e52cca14fd8e
-    intputPortNode: 44db0c3c-c738-427f-abe6-c7a1a800c8d1
-    outPortName: exit
-    intputPortName: enter
-  - outPortNode: 5348df49-6c0c-4a90-9e34-bfa834beaa47
-    intputPortNode: 44db0c3c-c738-427f-abe6-c7a1a800c8d1
+  - outPortNode: 0e9dd12f-2ee9-4964-819f-bf94a64312ff
+    intputPortNode: d03b694a-8e69-46a6-ac67-e6bfe3187605
     outPortName: exit
     intputPortName: enter

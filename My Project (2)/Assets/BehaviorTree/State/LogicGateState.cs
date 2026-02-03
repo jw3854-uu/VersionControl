@@ -34,7 +34,10 @@ public class LogicGateState : BehaviorTreeBaseState
         DataContractJsonSerializer jsonSerializer = new DataContractJsonSerializer(typeof(LogicGateStateObj));
         using (MemoryStream stream = new MemoryStream(Encoding.UTF8.GetBytes(param)))
         {
-            _stateObj = (LogicGateStateObj)jsonSerializer.ReadObject(stream);
+            _stateObj = ScriptableObject.CreateInstance<LogicGateStateObj>();
+            var json = new StreamReader(stream).ReadToEnd();
+            JsonUtility.FromJsonOverwrite(json, _stateObj);
+
             output = _stateObj.output;
 
             logicType = _stateObj.logicType;

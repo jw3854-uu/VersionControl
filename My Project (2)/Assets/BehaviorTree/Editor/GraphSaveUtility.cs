@@ -14,6 +14,7 @@ using Edge = UnityEditor.Experimental.GraphView.Edge;
 
 public static class GraphSaveUtility
 {
+    private static List<BTTargetAnimaCurve>bTTargetAnimaCurves = new List<BTTargetAnimaCurve>();
     private static List<BTTargetObject> bTTargetObjects = new List<BTTargetObject>();
     private static List<BTTargetEvent> bTTargetEvents = new List<BTTargetEvent>();
     private static List<BTTargetContainer> bTTargetContainers = new List<BTTargetContainer>();
@@ -117,6 +118,13 @@ public static class GraphSaveUtility
             bTTargetContainer.SetContainer();
         }
         bTTargetContainers.Clear();
+
+        foreach (BTTargetAnimaCurve bTTargetAnimaCurve in bTTargetAnimaCurves)
+        {
+            if (bTTargetAnimaCurve == null) continue;
+            bTTargetAnimaCurve.SetAnimationCurve();
+        }
+        bTTargetAnimaCurves.Clear();
     }
     private static void CheckAndProcessObjectFields(BTStateObject bTState)
     {
@@ -128,20 +136,26 @@ public static class GraphSaveUtility
             if (field.FieldType == typeof(BTTargetObject))
             {
                 BTTargetObject bTTargetObject = (BTTargetObject)field.GetValue(bTState);
-                if (bTTargetObject != null) bTTargetObject.SerializeSelf();
+                bTTargetObject?.SerializeSelf();
                 bTTargetObjects.Add(bTTargetObject);
             }
             if (field.FieldType == typeof(BTTargetEvent))
             {
                 BTTargetEvent bTTargetEvent = (BTTargetEvent)field.GetValue(bTState);
-                if (bTTargetEvent != null) bTTargetEvent.SerializeSelf();
+                bTTargetEvent?.SerializeSelf();
                 bTTargetEvents.Add(bTTargetEvent);
             }
             if (field.FieldType == typeof(BTTargetContainer))
             {
                 BTTargetContainer bTTargetContainer = (BTTargetContainer)field.GetValue(bTState);
-                if (bTTargetContainer != null) bTTargetContainer.SerializeSelf();
+                bTTargetContainer?.SerializeSelf();
                 bTTargetContainers.Add(bTTargetContainer);
+            }
+            if (field.FieldType == typeof(BTTargetAnimaCurve)) 
+            {
+                BTTargetAnimaCurve bTTargetAnimaCurve = (BTTargetAnimaCurve)field.GetValue(bTState);
+                bTTargetAnimaCurve?.SerializeSelf();
+                bTTargetAnimaCurves.Add(bTTargetAnimaCurve);
             }
         }
     }

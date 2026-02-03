@@ -51,7 +51,10 @@ public class UIHoverBranchingState : UIEventBranchingState
         DataContractJsonSerializer jsonSerializer = new DataContractJsonSerializer(typeof(UIHoverBranchingStateObj));
         using (MemoryStream stream = new MemoryStream(Encoding.UTF8.GetBytes(param)))
         {
-            _stateObj = (UIHoverBranchingStateObj)jsonSerializer.ReadObject(stream);
+            _stateObj = ScriptableObject.CreateInstance<UIHoverBranchingStateObj>();
+            var json = new StreamReader(stream).ReadToEnd();
+            JsonUtility.FromJsonOverwrite(json, _stateObj);
+
             output = _stateObj.output;
 
             pointerEnter = _stateObj.pointerEnter;

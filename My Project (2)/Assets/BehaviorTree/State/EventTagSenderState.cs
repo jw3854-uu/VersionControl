@@ -42,7 +42,10 @@ public class EventTagSenderState : BehaviorTreeBaseState
         DataContractJsonSerializer jsonSerializer = new DataContractJsonSerializer(typeof(EventTagSenderStateObj));
         using (MemoryStream stream = new MemoryStream(Encoding.UTF8.GetBytes(param)))
         {
-            _stateObj = (EventTagSenderStateObj)jsonSerializer.ReadObject(stream);
+            _stateObj = ScriptableObject.CreateInstance<EventTagSenderStateObj>();
+            var json = new StreamReader(stream).ReadToEnd();
+            JsonUtility.FromJsonOverwrite(json, _stateObj);
+
             output = _stateObj.output;
 
             exit = _stateObj.exit;

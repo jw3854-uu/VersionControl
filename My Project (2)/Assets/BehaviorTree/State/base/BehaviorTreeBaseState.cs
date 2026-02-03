@@ -58,6 +58,11 @@ public class BehaviorTreeBaseState
                     bTTargetContainer.SetContainer();
                 }
             }
+            if(field.FieldType == typeof(BTTargetAnimaCurve)) 
+            {
+                BTTargetAnimaCurve bTTargetAnimaCurve = (BTTargetAnimaCurve)field.GetValue(stateObj);
+                bTTargetAnimaCurve?.SetAnimationCurve();
+            }
         }
     }
 

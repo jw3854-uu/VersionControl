@@ -39,7 +39,10 @@ public class DebugState : BehaviorTreeBaseState
         DataContractJsonSerializer jsonSerializer = new DataContractJsonSerializer(typeof(DebugStateObj));
         using (MemoryStream stream = new MemoryStream(Encoding.UTF8.GetBytes(param)))
         {
-            _stateObj = (DebugStateObj)jsonSerializer.ReadObject(stream);
+            _stateObj = ScriptableObject.CreateInstance<DebugStateObj>();
+            var json = new StreamReader(stream).ReadToEnd();
+            JsonUtility.FromJsonOverwrite(json, _stateObj);
+
             output = _stateObj.output;
 
             exit = _stateObj.exit;

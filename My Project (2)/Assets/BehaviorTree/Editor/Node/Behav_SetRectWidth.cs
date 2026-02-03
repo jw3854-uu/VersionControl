@@ -13,7 +13,7 @@ public class Behav_SetRectWidth : BehaviorNode
         port_enter.portName = "enter";
         inputContainer.Add(port_enter);
 
-        Port port_animaCurve = CreatePortForNode(this, Direction.Input, typeof(AnimationCurve), Port.Capacity.Single);
+        Port port_animaCurve = CreatePortForNode(this, Direction.Input, typeof(BTTargetAnimaCurve), Port.Capacity.Single);
         port_animaCurve.portName = "animaCurve";
         inputContainer.Add(port_animaCurve);
 

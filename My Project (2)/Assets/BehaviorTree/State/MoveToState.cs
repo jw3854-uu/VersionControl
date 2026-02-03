@@ -14,7 +14,7 @@ public class MoveToState : BehaviorTreeBaseState
     public System.Boolean enter;
     public BTTargetObject targetObj;
     public BTTargetObject directionObj;
-    public UnityEngine.AnimationCurve animaCurve;
+    public BTTargetAnimaCurve animaCurve;
 
     public override BTStateObject stateObj
     {
@@ -44,7 +44,10 @@ public class MoveToState : BehaviorTreeBaseState
         DataContractJsonSerializer jsonSerializer = new DataContractJsonSerializer(typeof(MoveToStateObj));
         using (MemoryStream stream = new MemoryStream(Encoding.UTF8.GetBytes(param)))
         {
-            _stateObj = (MoveToStateObj)jsonSerializer.ReadObject(stream);
+            _stateObj = ScriptableObject.CreateInstance<MoveToStateObj>();
+            var json = new StreamReader(stream).ReadToEnd();
+            JsonUtility.FromJsonOverwrite(json, _stateObj);
+
             output = _stateObj.output;
 
             exit = _stateObj.exit;
@@ -62,7 +65,7 @@ public class MoveToState : BehaviorTreeBaseState
         else if (StringComparer.Ordinal.Equals(fieldName, "enter") && value is System.Boolean enterValue) enter = enterValue;
         else if (StringComparer.Ordinal.Equals(fieldName, "targetObj") && value is BTTargetObject targetObjValue) targetObj = targetObjValue;
         else if (StringComparer.Ordinal.Equals(fieldName, "directionObj") && value is BTTargetObject directionObjValue) directionObj = directionObjValue;
-        else if (StringComparer.Ordinal.Equals(fieldName, "animaCurve") && value is UnityEngine.AnimationCurve animaCurveValue) animaCurve = animaCurveValue;
+        else if (StringComparer.Ordinal.Equals(fieldName, "animaCurve") && value is BTTargetAnimaCurve animaCurveValue) animaCurve = animaCurveValue;
         else return ESetFieldValueResult.Fail;
 
         return ESetFieldValueResult.Succ;
@@ -91,7 +94,7 @@ public class MoveToState : BehaviorTreeBaseState
     public override void OnEnter()
     {
         base.OnEnter();
-        (startTime, endTime) = GetCurveTimeRange(animaCurve);
+        (startTime, endTime) = GetCurveTimeRange(animaCurve.curve);
         if (targetTrans == null) targetTrans = targetObj.target.GetComponent<Transform>();
 
         if (directionObj.target == null) Debug.Log(directionObj.localPath);
@@ -122,7 +125,7 @@ public class MoveToState : BehaviorTreeBaseState
 
         if (startTime <= timeCount && timeCount <= endTime)
         {
-            float t = animaCurve.Evaluate(timeCount);
+            float t = animaCurve.curve.Evaluate(timeCount);
             targetTrans.position = Vector3.Lerp(startPos, targetPos, t);
 
             startPos = targetTrans.position;
@@ -140,6 +143,6 @@ public class MoveToStateObj : BTStateObject
     public System.Boolean enter;
     public BTTargetObject targetObj;
     public BTTargetObject directionObj;
-    public UnityEngine.AnimationCurve animaCurve;
+    public BTTargetAnimaCurve animaCurve;
 }
 #endregion

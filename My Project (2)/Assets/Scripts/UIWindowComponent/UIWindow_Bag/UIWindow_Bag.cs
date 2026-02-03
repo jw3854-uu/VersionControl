@@ -19,7 +19,8 @@ public class UIWindow_Bag : UIWindowComponentBase
     protected override void Init()
     {
         base.Init();
-        bTRuntimeComp.SendMsgToBTRuntime("UIWindow_Bag_Init");
+        BTRuntimeController.ins.SendToTag("UIWindow_Bag_Init",EBTState.½øÈë);
+        //bTRuntimeComp.SendMsgToBTRuntime("UIWindow_Bag_Init");
         action += descriptionView.SetData;
         action += buttonGroup.SetUseButtonShowOrHide;
         itemView.SetItemBroadcastEvent(action);

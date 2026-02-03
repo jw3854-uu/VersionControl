@@ -193,8 +193,8 @@ public class BTNodePortSetting
             case EPortType.Vector4: return typeof(Vector4);
             case EPortType.Vector2: return typeof(Vector2);
             case EPortType.String: return typeof(string);
-            case EPortType.AnimationCurve: return typeof(AnimationCurve);
             case EPortType.Color: return typeof(Color);
+            case EPortType.AnimationCurve: return typeof(BTTargetAnimaCurve);
             case EPortType.Object: return typeof(BTTargetObject);
             case EPortType.Event: return typeof(BTTargetEvent);
             case EPortType.BTContainer: return typeof(BTTargetContainer);

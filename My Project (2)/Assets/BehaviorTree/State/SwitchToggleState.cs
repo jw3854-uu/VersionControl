@@ -48,7 +48,10 @@ public class SwitchToggleState : TiggerBaseState
         DataContractJsonSerializer jsonSerializer = new DataContractJsonSerializer(typeof(SwitchToggleStateObj));
         using (MemoryStream stream = new MemoryStream(Encoding.UTF8.GetBytes(param)))
         {
-            _stateObj = (SwitchToggleStateObj)jsonSerializer.ReadObject(stream);
+            _stateObj = ScriptableObject.CreateInstance<SwitchToggleStateObj>();
+            var json = new StreamReader(stream).ReadToEnd();
+            JsonUtility.FromJsonOverwrite(json, _stateObj);
+
             output = _stateObj.output;
 
             exit = _stateObj.exit;

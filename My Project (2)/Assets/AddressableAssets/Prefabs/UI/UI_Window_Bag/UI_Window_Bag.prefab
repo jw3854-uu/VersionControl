@@ -1113,7 +1113,7 @@ GameObject:
   - component: {fileID: 6595397478729580691}
   - component: {fileID: 930679850238592198}
   - component: {fileID: 811007998610215660}
-  - component: {fileID: 2609193234682932246}
+  - component: {fileID: 4741613352437391695}
   m_Layer: 5
   m_Name: ButtonGroup
   m_TagString: Untagged
@@ -1205,10 +1205,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1b20f6ccd37419244bfaad0889fe29bc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::UIPanel_Bag_ButtonGroup
-  bTRuntimeComp: {fileID: 2609193234682932246}
+  bTRuntimeComp: {fileID: 4741613352437391695}
   btnUse: {fileID: 6522130720630090176}
   btnSubmit: {fileID: 7508569902288666516}
---- !u!114 &2609193234682932246
+--- !u!114 &4741613352437391695
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}

@@ -40,6 +40,7 @@ public class UIItem_Bag_Item : MonoBehaviour
     }
     private void OnDestroy()
     {
+        if (imgIcon.sprite == null) return;
         ResourceLoader.Release(config.Icon, imgIcon.sprite);
     }
 }

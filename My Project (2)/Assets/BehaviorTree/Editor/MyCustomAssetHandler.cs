@@ -8,7 +8,7 @@ public class MyCustomAssetHandler : AssetPostprocessor
     public static bool OnOpenBTAsset(int instanceID, int line)
     {
         // 获取被双击的资产
-        Object obj = EditorUtility.InstanceIDToObject(instanceID);
+        Object obj = EditorUtility.EntityIdToObject(instanceID);
         BTContainer container = obj as BTContainer;
         if (container != null)
         {

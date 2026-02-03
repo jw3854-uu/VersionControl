@@ -45,7 +45,10 @@ public class UIDownOrUpBranchingState : UIEventBranchingState
         DataContractJsonSerializer jsonSerializer = new DataContractJsonSerializer(typeof(UIDownOrUpBranchingStateObj));
         using (MemoryStream stream = new MemoryStream(Encoding.UTF8.GetBytes(param)))
         {
-            _stateObj = (UIDownOrUpBranchingStateObj)jsonSerializer.ReadObject(stream);
+            _stateObj = ScriptableObject.CreateInstance<UIDownOrUpBranchingStateObj>();
+            var json = new StreamReader(stream).ReadToEnd();
+            JsonUtility.FromJsonOverwrite(json, _stateObj);
+
             output = _stateObj.output;
 
             pointerDown = _stateObj.pointerDown;

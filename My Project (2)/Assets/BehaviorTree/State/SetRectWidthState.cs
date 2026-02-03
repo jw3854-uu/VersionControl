@@ -12,7 +12,7 @@ public class SetRectWidthState : BehaviorTreeBaseState
 
     public Boolean exit;
     public Boolean enter;
-    public AnimationCurve animaCurve;
+    public BTTargetAnimaCurve animaCurve;
     public BTTargetObject target;
     public override BTStateObject stateObj
     {
@@ -43,7 +43,10 @@ public class SetRectWidthState : BehaviorTreeBaseState
         DataContractJsonSerializer jsonSerializer = new DataContractJsonSerializer(typeof(SetRectWidthStateObj));
         using (MemoryStream stream = new MemoryStream(Encoding.UTF8.GetBytes(param)))
         {
-            _stateObj = (SetRectWidthStateObj)jsonSerializer.ReadObject(stream);
+            _stateObj = ScriptableObject.CreateInstance<SetRectWidthStateObj>();
+            var json = new StreamReader(stream).ReadToEnd();
+            JsonUtility.FromJsonOverwrite(json, _stateObj);
+
             output = _stateObj.output;
 
             exit = _stateObj.exit;
@@ -75,7 +78,7 @@ public class SetRectWidthState : BehaviorTreeBaseState
         base.OnEnter();
         if (targetRect == null) targetRect = target.target.GetComponent<RectTransform>();
 
-        (startTime, endTime) = GetCurveTimeRange(animaCurve);
+        (startTime, endTime) = GetCurveTimeRange(animaCurve.curve);
 
         bool isCanExecute = enter && runtime != null;
         if (isCanExecute) OnExecute();
@@ -100,7 +103,7 @@ public class SetRectWidthState : BehaviorTreeBaseState
 
         if (startTime <= timeCount && timeCount <= endTime)
         {
-            float width = animaCurve.Evaluate(timeCount);
+            float width = animaCurve.curve.Evaluate(timeCount);
             targetRect.sizeDelta = new Vector2(width, targetRect.rect.height);
         }
     }
@@ -111,6 +114,6 @@ public class SetRectWidthStateObj : BTStateObject
 
     public Boolean exit;
     public Boolean enter;
-    public AnimationCurve animaCurve;
+    public BTTargetAnimaCurve animaCurve;
     public BTTargetObject target;
 }

@@ -1,4 +1,5 @@
 ﻿using System;
+using UnityEngine;
 
 [Serializable]
 public class DefaultState : BehaviorTreeBaseState
@@ -9,7 +10,7 @@ public class DefaultState : BehaviorTreeBaseState
     {
         get
         {
-            if (_stateObj == null) _stateObj = new DefaultStateObj();
+            if (_stateObj == null) _stateObj = ScriptableObject.CreateInstance<DefaultStateObj>();
             return _stateObj;
         }
     }

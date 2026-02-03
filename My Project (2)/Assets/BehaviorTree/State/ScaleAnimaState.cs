@@ -11,7 +11,7 @@ public class ScaleAnimaState : BehaviorTreeBaseState
     #region AutoContext
     public Boolean exit;
     public Boolean enter;
-    public AnimationCurve animaCurve;
+    public BTTargetAnimaCurve animaCurve;
     public BTTargetObject target;
 
     public override BTStateObject stateObj
@@ -43,7 +43,10 @@ public class ScaleAnimaState : BehaviorTreeBaseState
         DataContractJsonSerializer jsonSerializer = new DataContractJsonSerializer(typeof(ScaleAnimaStateObj));
         using (MemoryStream stream = new MemoryStream(Encoding.UTF8.GetBytes(param)))
         {
-            _stateObj = (ScaleAnimaStateObj)jsonSerializer.ReadObject(stream);
+            _stateObj = ScriptableObject.CreateInstance<ScaleAnimaStateObj>();
+            var json = new StreamReader(stream).ReadToEnd();
+            JsonUtility.FromJsonOverwrite(json, _stateObj);
+
             output = _stateObj.output;
 
             exit = _stateObj.exit;
@@ -56,7 +59,7 @@ public class ScaleAnimaState : BehaviorTreeBaseState
     {
         if (StringComparer.Ordinal.Equals(fieldName, "exit") && value is bool exitValue) exit = exitValue;
         else if (StringComparer.Ordinal.Equals(fieldName, "enter") && value is bool enterValue) enter = enterValue;
-        else if (StringComparer.Ordinal.Equals(fieldName, "animaCurve") && value is AnimationCurve curveValue) animaCurve = curveValue;
+        else if (StringComparer.Ordinal.Equals(fieldName, "animaCurve") && value is BTTargetAnimaCurve curveValue) animaCurve = curveValue;
         else if (StringComparer.Ordinal.Equals(fieldName, "target") && value is BTTargetObject targetValue) target = targetValue;
         else return ESetFieldValueResult.Fail;
 
@@ -94,7 +97,7 @@ public class ScaleAnimaState : BehaviorTreeBaseState
             else { OnRefresh(); return; }
         }
 
-        (startTime, endTime) = GetCurveTimeRange(animaCurve);
+        (startTime, endTime) = GetCurveTimeRange(animaCurve.curve);
 
         bool isCanExecute = enter && runtime != null;
         if (isCanExecute) OnExecute();
@@ -119,7 +122,7 @@ public class ScaleAnimaState : BehaviorTreeBaseState
 
         if (startTime <= timeCount && timeCount <= endTime)
         {
-            float scaleRatio = animaCurve.Evaluate(timeCount);
+            float scaleRatio = animaCurve.curve.Evaluate(timeCount);
             targetRect.localScale = scaleRatio * Vector3.one;
         }
     }
@@ -129,6 +132,6 @@ public class ScaleAnimaStateObj : BTStateObject
     public EBTState state;
     public Boolean exit;
     public Boolean enter;
-    public AnimationCurve animaCurve;
+    public BTTargetAnimaCurve animaCurve;
     public BTTargetObject target;
 }
